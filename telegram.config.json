@@ -1,0 +1,15 @@
+{
+  "chatId": "@blrnewsdigest",
+  "timeZone": "Europe/Minsk",
+  "maxPosts": 5,
+  "autoPostsPerRun": 5,
+  "dailyPosts": 40,
+  "maxAgeHours": 24,
+  "pollSeconds": 300,
+  "regions": ["Брестская", "Витебская", "Гомельская", "Гродненская", "Минская", "Могилёвская", "Беларусь"],
+  "feeds": ["https://belta.by/rss/", "https://mogilev.media/feed/", "https://grodnonews.by/rss/", "https://vb.by/feed/", "https://mogilevnews.by/rss/"],
+  "photoHosts": ["img.belta.by", "api.evrace.by", "cdn4.telesco.pe"],
+  "sourceHosts": ["t.me", "evrace.by", "belta.by", "mogilev.media", "vbrest.by", "gp.by", "grodnonews.by", "mlyn.by", "vitvesti.by", "vb.by", "mogilevnews.by"],
+  "queue": "news/approved.json",
+  "stateDir": ".local/telegram"
+}

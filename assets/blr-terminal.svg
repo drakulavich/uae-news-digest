@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="title desc">
+  <title id="title">Пример дайджеста в терминале</title>
+  <desc id="desc">Иллюстрация команды запуска и условных заголовков, не реальная новостная выдача.</desc>
+  <rect width="960" height="320" rx="18" fill="#18231f"/>
+  <path d="M18 0h924a18 18 0 0 1 18 18v41H0V18A18 18 0 0 1 18 0z" fill="#293b33"/>
+  <circle cx="29" cy="29" r="6" fill="#e87979"/><circle cx="49" cy="29" r="6" fill="#f0c586"/><circle cx="69" cy="29" r="6" fill="#90d4a0"/>
+  <g font-family="Consolas, DejaVu Sans Mono, monospace" font-size="18">
+    <text x="96" y="36" fill="#e5efe9">Терминал · пример вывода</text>
+    <text x="28" y="101" fill="#b5e7c2" textLength="855" lengthAdjust="spacingAndGlyphs">&gt; bun src/index.ts --config ./digest.config.json --hours 24 --dry-run</text>
+    <text x="28" y="149" fill="#ffffff" font-size="25" font-weight="700">Новости Беларуси</text>
+    <text x="28" y="187" fill="#b5e7c2">Транспорт и инфраструктура</text>
+    <text x="48" y="214" fill="#e5efe9">• Изменения в расписании городских автобусов</text>
+    <text x="28" y="253" fill="#b5e7c2">Культура и события</text>
+    <text x="48" y="280" fill="#e5efe9">• Афиша выставок и концертов на выходные</text>
+  </g>
+</svg>
