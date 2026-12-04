@@ -3,3 +3,6 @@ preload = ["./test/fetch-guard.ts"]
 
 [fmt]
 printWidth = 160
+
+[install]
+minimumReleaseAge = 259200
