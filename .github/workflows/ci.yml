@@ -4,11 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 jobs:
   size:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
     permissions:
       contents: read
       pull-requests: write
@@ -20,7 +21,7 @@ jobs:
     name: test (${{ matrix.os }})
     needs: size
     # size is skipped on push; != failure lets test run then
-    if: ${{ !cancelled() && needs.size.result != 'failure' }}
+    if: ${{ !cancelled() && needs.size.result != 'failure' && !github.event.pull_request.draft }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     strategy:
