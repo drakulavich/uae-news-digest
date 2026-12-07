@@ -20,6 +20,8 @@
     "LICENSE"
   ],
   "scripts": {
+    "telegram:preview": "bun scripts/telegram.ts preview",
+    "telegram:poll": "bun scripts/telegram.ts poll",
     "dev": "bun src/index.ts",
     "test": "bun test --randomize --parallel",
     "typecheck": "bun check --no-script",

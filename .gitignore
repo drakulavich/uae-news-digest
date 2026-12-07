@@ -4,3 +4,6 @@ dist/
 seen_titles.txt
 *.tgz
 .worktrees/
+.local/
+.env.*
+!.env.example

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270" role="img" aria-labelledby="title desc">
+  <title id="title">BLR News Digest</title>
+  <desc id="desc">Обложка новостного дайджеста Беларуси с изображением газеты.</desc>
+  <rect x="1" y="1" width="958" height="268" rx="25" fill="#f7f5ee" stroke="#d8d6ca" stroke-width="2"/>
+  <path d="M52 56h30v5H52zM82 56h30v5H82z" fill="#b52d36"/>
+  <path d="M112 56h32v5h-32z" fill="#28704b"/>
+  <g font-family="Arial, sans-serif">
+    <text x="52" y="103" font-size="20" font-weight="700" letter-spacing="3" fill="#28704b">РЕСПУБЛИКА БЕЛАРУСЬ</text>
+    <text x="49" y="167" font-size="57" font-weight="700" fill="#1b2520">BLR News Digest</text>
+    <text x="52" y="210" font-size="23" fill="#3e5146">Новости страны и городов в одной подборке</text>
+  </g>
+  <circle cx="786" cy="135" r="94" fill="#e2eadf"/>
+  <g transform="translate(711 68)">
+    <path d="M14 4h124v112c0 11-7 17-17 17H20C10 133 4 127 4 116V14C4 8 8 4 14 4Z" fill="#fffdf7" stroke="#1b2520" stroke-width="4"/>
+    <path d="M24 28h95" stroke="#b52d36" stroke-width="5" stroke-linecap="round"/>
+    <rect x="24" y="45" width="41" height="39" rx="3" fill="#28704b"/>
+    <path d="M77 48h42M77 62h42M77 76h42M24 100h95M24 114h78" stroke="#52685a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

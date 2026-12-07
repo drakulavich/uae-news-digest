@@ -43,7 +43,8 @@ describe("readSeenKeys / writeSeenKeys", () => {
     expect(files.filter((file) => file.startsWith(tempPrefix) && file.endsWith(".tmp"))).toEqual([]);
   });
 
-  test("an unwritable state directory is reported against the state file", async () => {
+  // Windows chmod does not implement POSIX directory write permissions.
+  test.skipIf(process.platform === "win32")("an unwritable state directory is reported against the state file", async () => {
     const dir = mkdtempSync(join(tmpdir(), "state-ro-"));
     chmodSync(dir, 0o500);
     const file = join(dir, "seen.txt");
@@ -51,6 +52,15 @@ describe("readSeenKeys / writeSeenKeys", () => {
       await expect(writeSeenKeys(file, new Set(["k"]))).rejects.toThrow(`Cannot write state file ${file}`);
     } finally {
       chmodSync(dir, 0o700);
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("a directory used as the state file reports a write error", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "state-target-dir-"));
+    try {
+      await expect(writeSeenKeys(dir, new Set(["k"]))).rejects.toThrow(`Cannot write state file ${dir}`);
+    } finally {
       rmSync(dir, { recursive: true, force: true });
     }
   });
