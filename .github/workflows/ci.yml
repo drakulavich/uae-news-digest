@@ -15,7 +15,7 @@ jobs:
       pull-requests: write
       checks: write
     steps:
-      - uses: drakulavich/bite-the-diff@v1.1.0
+      - uses: drakulavich/bite-the-diff@v1.2.1
 
   test:
     name: test (${{ matrix.os }})
