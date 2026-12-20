@@ -32,6 +32,6 @@ export async function writeSeenKeys(stateFile: string, seenKeys: Set<string>): P
       console.error(`Failed to remove temporary state file ${tmpFile}: ${message}`);
     });
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Cannot write state file ${stateFile}: ${message}`);
+    throw new Error(`Cannot write state file ${stateFile}: ${message}`, { cause: error });
   }
 }

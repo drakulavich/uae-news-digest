@@ -26,7 +26,7 @@ export async function translateDeepL(texts: string[], authKey: string, targetLan
     });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    throw new Error(`DeepL request failed: ${msg}`);
+    throw new Error(`DeepL request failed: ${msg}`, { cause: err });
   }
 
   if (response.status === 429) throw new Error("DeepL returned HTTP 429 (rate limited)");
@@ -37,8 +37,8 @@ export async function translateDeepL(texts: string[], authKey: string, targetLan
   try {
     data = (await response.json()) as DeepLResponse;
   } catch (err) {
-    if (err instanceof SyntaxError) throw new Error("DeepL returned a non-JSON response — retry, or check DEEPL_API_URL");
-    throw new Error(`DeepL response body could not be read: ${err instanceof Error ? err.message : String(err)}`);
+    if (err instanceof SyntaxError) throw new Error("DeepL returned a non-JSON response — retry, or check DEEPL_API_URL", { cause: err });
+    throw new Error(`DeepL response body could not be read: ${err instanceof Error ? err.message : String(err)}`, { cause: err });
   }
   const translations = data.translations ?? [];
   if (translations.length !== texts.length) {

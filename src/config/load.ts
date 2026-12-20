@@ -16,7 +16,7 @@ export async function loadConfig(path: string): Promise<DigestConfig> {
     raw = await file.json();
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    throw new Error(`Failed to parse config at ${path}: ${msg}`);
+    throw new Error(`Failed to parse config at ${path}: ${msg}`, { cause: err });
   }
 
   return parseConfig(raw, path);

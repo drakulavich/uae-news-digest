@@ -6,6 +6,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- Errors thrown by `loadConfig`, `writeSeenKeys` and `translateDeepL` carry the original error as `cause`; messages and CLI output are unchanged.
+
 ## [1.0.0] - 2026-09-06
 
 **Breaking release.** One config file (`digest.config.json`, built-in UAE default) drives topics and every heuristic; region mode and its flags are gone; there is one text and one JSON output format; the `/core` API is reduced to a documented set. Migration: run `uae-news-digest config print-default > digest.config.json`, edit, `uae-news-digest config validate`; replace `--region`/`--rss-url`/`--match*`/`--topics-config` with `--config`; in code, replace `buildDigest*`/`runTopicalDigest`/`renderDigest*` with `runDigest` + `renderText`/`toJson`.

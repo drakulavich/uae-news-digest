@@ -113,7 +113,7 @@ export function buildProgram(onExit: (code: number) => void, env: CliEnv, cwd: s
     .option("--rss-url <url>", "RSS URL for deterministic smoke testing")
     .option("--timeout-ms <number>", "fetch timeout in milliseconds")
     .action(async function (this: Command) {
-      const opts = this.optsWithGlobals() as { rssUrl?: string; config?: string; timeoutMs?: string | number };
+      const opts = this.optsWithGlobals<{ rssUrl?: string; config?: string; timeoutMs?: string | number }>();
       onExit(await healthcheck(opts, env, cwd));
     });
 
@@ -126,7 +126,7 @@ export function buildProgram(onExit: (code: number) => void, env: CliEnv, cwd: s
     .command("validate [path]")
     .description("Validate a config file, or the one auto-detected when no path is given")
     .action(async function (this: Command, path: string | undefined) {
-      const opts = this.optsWithGlobals() as { config?: string };
+      const opts = this.optsWithGlobals<{ config?: string }>();
       if (path !== undefined && opts.config !== undefined && path !== opts.config) {
         throw new CliError("usage", "Pass the config as either a positional path or --config, not both.");
       }

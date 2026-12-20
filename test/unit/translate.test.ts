@@ -18,7 +18,7 @@ beforeAll(() => {
 });
 
 afterAll(() => {
-  deeplServer.stop(true);
+  void deeplServer.stop(true);
   delete process.env.DEEPL_API_URL;
 });
 
