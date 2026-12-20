@@ -80,12 +80,12 @@ async function main(): Promise<void> {
     await run(["bun", "add", tarball], consumerDir);
 
     const bin = join(consumerDir, "node_modules", ".bin", "uae-news-digest");
-    const manifest = JSON.parse(await run(["bun", bin, "manifest"], consumerDir));
+    const manifest = JSON.parse(await run(["bun", bin, "manifest"], consumerDir)) as { id?: string; bin?: string; version?: string };
     if (manifest.id !== "uae-news-digest" || manifest.bin !== "uae-news-digest") {
       throw new Error(`Unexpected manifest from packed binary: ${JSON.stringify(manifest)}`);
     }
 
-    const printed = JSON.parse(await run(["bun", bin, "config", "print-default"], consumerDir));
+    const printed = JSON.parse(await run(["bun", bin, "config", "print-default"], consumerDir)) as { topics?: unknown };
     if (!Array.isArray(printed.topics) || printed.topics.length === 0) {
       throw new Error(`Unexpected config print-default from packed binary: ${JSON.stringify(printed).slice(0, 200)}`);
     }
@@ -93,7 +93,7 @@ async function main(): Promise<void> {
     const rssServer = startRssServer();
     try {
       const rssUrl = `http://localhost:${rssServer.port}/rss`;
-      const healthcheck = JSON.parse(await run(["bun", bin, "healthcheck", "--rss-url", rssUrl], consumerDir));
+      const healthcheck = JSON.parse(await run(["bun", bin, "healthcheck", "--rss-url", rssUrl], consumerDir)) as { ok?: boolean; version?: string };
       if (healthcheck.ok !== true || healthcheck.version !== manifest.version) {
         throw new Error(`Unexpected healthcheck from packed binary: ${JSON.stringify(healthcheck)}`);
       }
@@ -118,12 +118,12 @@ async function main(): Promise<void> {
           HOME: workDir,
           XDG_CONFIG_HOME: workDir,
         }),
-      );
+      ) as { tool?: string; count?: number; items: Array<{ title?: string }> };
       if (digest.tool !== "uae-news-digest" || digest.count !== 1 || digest.items[0]?.title !== "Dubai airport reopens after rain") {
         throw new Error(`Unexpected digest from packed binary: ${JSON.stringify(digest)}`);
       }
     } finally {
-      rssServer.stop(true);
+      void rssServer.stop(true);
     }
 
     const coreSmoke = join(consumerDir, "core-smoke.ts");

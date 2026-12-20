@@ -17,7 +17,7 @@ function config(topics: Record<string, unknown>[], extra: Record<string, unknown
   return parseConfig(
     {
       locale: LOCALE,
-      topics: topics.map((t) => ({ query: "q", feedUrl: `http://stub/${t.slug}`, ...t })),
+      topics: topics.map((t) => ({ query: "q", feedUrl: `http://stub/${t.slug as string}`, ...t })),
       ...heuristics,
       ...extra,
     },

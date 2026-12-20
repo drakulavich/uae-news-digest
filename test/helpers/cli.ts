@@ -187,7 +187,7 @@ export function startCliHarness(): CliHarness {
     reset: () => {
       history = [];
     },
-    stop: () => server.stop(true),
+    stop: () => void server.stop(true),
     run: (args, env, options = {}) =>
       spawnCli(
         ["bun", CLI, ...args],
