@@ -23,7 +23,7 @@
     "dev": "bun src/index.ts",
     "test": "bun test --randomize --parallel",
     "typecheck": "bun check --no-script",
-    "lint": "bun fmt --check && biome ci && knip --include files,exports,types",
+    "lint": "bun fmt --check && bun lint --no-script && knip --include files,exports,types",
     "fmt": "bun fmt",
     "check": "bun run typecheck && bun run lint && bun run test",
     "build": "tsc -p tsconfig.build.json",
@@ -36,7 +36,6 @@
     "zod": "^4.5.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
     "@types/bun": "^1.3.14",
     "knip": "^6.38.0",
     "typescript": "^7.0.2"
