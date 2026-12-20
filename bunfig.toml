@@ -14,14 +14,14 @@ maxWarnings = 0
 [lint.rules]
 "import/no-cycle" = "error"
 "no-empty" = ["error", { allowEmptyCatch = true }]
-# bun-types gives expect().rejects matchers no Promise type, yet they need the await.
-"@typescript-eslint/await-thenable" = "off"
-"@typescript-eslint/require-await" = "off"
 
 [[lint.overrides]]
 files = ["test/**"]
 
 [lint.overrides.rules]
+# bun-types gives expect().rejects matchers no Promise type, yet they need the await.
+"@typescript-eslint/await-thenable" = "off"
+"@typescript-eslint/require-await" = "off"
 "@typescript-eslint/no-explicit-any" = "off"
 "@typescript-eslint/no-unsafe-argument" = "off"
 "@typescript-eslint/no-unsafe-assignment" = "off"
